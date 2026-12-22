@@ -1,5 +1,24 @@
 # Postern
 
+This is Postern, an unofficial fork of T3 Code. Where this section and the upstream guidance below
+it disagree, this section wins.
+
+- **Nothing leaves the machine unasked.** No telemetry, analytics, crash reports or update checks.
+  Any new outbound request needs a user action or a user-configured host behind it.
+- **Three providers:** OpenCode, Pi and Oh My Pi.
+- **No mobile apps, hosted relay or website.** Skip the upstream rules about them.
+- **Work on the `postern` branch.** `vendor` is generated; see [fork/README.md](fork/README.md).
+- **Delete whole files freely, but keep edits to shared upstream files small.** Each edited line can
+  conflict at the next release.
+- **`~/.t3` belongs to the user's real T3 Code.** Never read, write or start anything against it.
+- **Never suggest or run `npx postern`.** That npm package belongs to someone else.
+- **This repository is public.** No gateway URLs, model names, keys or employer details in code,
+  tests, commits or issues.
+
+The rest of this file is upstream's guide to the codebase.
+
+# Postern
+
 Postern is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web, desktop, and mobile clients.
 
 You can think of Postern as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.

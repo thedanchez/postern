@@ -231,9 +231,9 @@ describe("scoreThreadSearch", () => {
           branch: "postern/diagnose-connect",
           projectTitle: "postern",
         }),
-        thread("T3 Connect Tunnel Lifecycle Review", { projectTitle: "postern" }),
+        thread("Postern Connect Tunnel Lifecycle Review", { projectTitle: "postern" }),
       ])[0],
-    ).toBe("T3 Connect Tunnel Lifecycle Review");
+    ).toBe("Postern Connect Tunnel Lifecycle Review");
     expect(
       rankTitles("postern", [
         thread("Fix sidebar lag", { ...busy, projectTitle: "postern", branch: "postern/sidebar" }),
@@ -265,8 +265,8 @@ describe("scoreThreadSearch", () => {
       [],
     );
     // Words with digits still forgive one.
-    expect(rankTitles("t3coed", [thread("postern perf audit"), thread("Other")])).toEqual([
-      "postern perf audit",
+    expect(rankTitles("h264x", [thread("h265x perf audit"), thread("Other")])).toEqual([
+      "h265x perf audit",
     ]);
     expect(rankTitles("oath2", [thread("Fix oauth2 redirect")])).toEqual(["Fix oauth2 redirect"]);
     // A typo beats a mid-word accident: "ilde" is "idle", not the middle of "Builder".
@@ -528,7 +528,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       ],
     });
     for (const query of [
-      "postern#22889",
+      "t3code#22889",
       "github.com/pingdotgg/t3code/pull/22889",
       "https://github.com/pingdotgg/t3code/pull/22889/files",
       "5fe6f59c",

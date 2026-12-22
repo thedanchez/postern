@@ -1,0 +1,54 @@
+# Upstream paths Postern does not ship. transform.mjs deletes them on every sync.
+
+# Mobile apps
+apps/mobile
+apps/mobile-nitro
+scripts/mobile-audit
+scripts/mobile-audit.ts
+scripts/mobile-behavior
+scripts/mobile-behavior.ts
+scripts/mobile-e2e
+scripts/mobile-e2e.ts
+scripts/mobile-native-client.test.ts
+scripts/mobile-native-client.ts
+scripts/mobile-native-static-check.ts
+scripts/mobile-showcase-environment.ts
+scripts/mobile-showcase.config.ts
+scripts/mobile-showcase.ts
+scripts/metrics/mobile
+scripts/export-android-icons.ts
+.agents/skills/test-t3-mobile
+
+# Upstream's website, hosted services and release channels
+apps/docs
+apps/marketing
+infra
+packaging
+.agents/skills/launch-video
+scripts/aur-release.test.ts
+scripts/notify-discord-release.test.ts
+scripts/notify-discord-release.ts
+
+# Upstream's project management
+.coderabbit.config.ts
+.github/ISSUE_TEMPLATE
+.github/SECURITY.md
+.github/TRIAGE_EXEMPTIONS.td
+.github/VOUCHED.td
+.github/actions
+.github/pull_request_template.md
+.github/readme
+.github/workflows
+.macroscope
+.vercelignore
+CONTRIBUTING.md
+SECURITY.md
+
+# Credentials-gated remote build cache
+.task-cache.json
+
+# Reference source for the hosted services
+.repos/alchemy
+
+# Production identifiers for upstream's hosted services
+.env.example

@@ -1,0 +1,16 @@
+# Upstream test files left as written; see transform.mjs.
+apps/desktop/src/updates/githubUpdateFeed.test.ts
+apps/web/src/components/settings/pairingUrls.test.ts
+packages/client-runtime/src/authorization/remote.test.ts
+packages/client-runtime/src/operations/projects.test.ts
+packages/client-runtime/src/promptLinks.test.ts
+packages/client-runtime/src/sourceControlClients.test.ts
+packages/client-runtime/src/state/filesystem.test.ts
+packages/client-runtime/src/threadPullRequests.test.ts
+packages/shared/src/readAloud.test.ts
+packages/shared/src/speech.test.ts
+packages/shared/src/threadLinks.test.ts
+apps/server/src/feedback/scrubFeedback.test.ts
+apps/server/src/orchestration-v2/PullRequestWatchReactor.test.ts
+apps/server/src/pullRequest/PullRequestService.test.ts
+apps/server/src/speech/SpeechService.test.ts

@@ -6,7 +6,7 @@ describe("resolveDesktopAppControlAddress", () => {
   it.each([
     ["linux", "/tmp", "/tmp/postern-1000", 107],
     ["linux", `/tmp/${"x".repeat(120)}`, "/tmp/postern-1000", 107],
-    ["darwin", `/tmp/${"x".repeat(56)}`, `/tmp/${"x".repeat(56)}/postern-1000`, 103],
+    ["darwin", `/tmp/${"x".repeat(55)}`, `/tmp/${"x".repeat(55)}/postern-1000`, 103],
   ] as const)("keeps %s sockets short under %s", (platform, tempDir, directory, maxBytes) => {
     const first = resolveDesktopAppControlAddress({
       stateDir: `/home/user/${"long/".repeat(40)}userdata`,
