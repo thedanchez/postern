@@ -175,8 +175,8 @@ const makeTestLayer = () => {
         type: "project.created",
         payload: {
           projectId,
-          title: "t3code",
-          workspaceRoot: "/p/t3code",
+          title: "postern",
+          workspaceRoot: "/p/postern",
           defaultModelSelection: null,
           scripts: [],
           createdAt: "2026-10-18T00:00:00.000Z",
@@ -219,7 +219,7 @@ const clientScope = (
   environmentId: EnvironmentId.make("environment:box"),
   requestNamespace: `client:${sessionId}`,
   thread: undefined,
-  client: { sessionId, label: `T3 Code · ${sessionId}`, access, linked },
+  client: { sessionId, label: `Postern · ${sessionId}`, access, linked },
   capabilities: new Set(["orchestration", "worktree", "pull-requests"]),
   issuedAt: 0,
 });
@@ -325,7 +325,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       const shell = yield* projections.getThreadShell(launched);
       assert.deepEqual(shell?.linkOrigin, {
         sessionId: "laptop",
-        label: "T3 Code · laptop",
+        label: "Postern · laptop",
         access: "auto",
       });
 
@@ -409,7 +409,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.isDefined(first);
       assert.equal(
         withMessageSenderNote(first!, first!.text),
-        '[T3 Code: the agent in T3 thread "thread:laptop-parent" on linked environment "environment-laptop" sent this message, not the user.]\n\nDo the work.',
+        '[Postern: the agent in T3 thread "thread:laptop-parent" on linked environment "environment-laptop" sent this message, not the user.]\n\nDo the work.',
       );
     }),
   );
@@ -734,7 +734,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       const launched = yield* launch(trusted, "Started from the desk");
       assert.deepEqual((yield* projections.getThreadShell(launched))?.linkOrigin, {
         sessionId: "trusted",
-        label: "T3 Code · trusted",
+        label: "Postern · trusted",
         access: "full-access",
       });
 
@@ -748,7 +748,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.equal(renamed.isError, false, JSON.stringify(renamed.content));
       for (const [name, args] of [
         ["t3_project_update", { projectId, title: "The desk's now" }],
-        ["t3_project_create", { title: "t3code-desk", workspaceRoot: newProjectRoot }],
+        ["t3_project_create", { title: "postern-desk", workspaceRoot: newProjectRoot }],
       ] as const) {
         const changed = yield* call(trusted, name, args);
         assert.equal(changed.isError, false, `${name}: ${JSON.stringify(changed.content)}`);

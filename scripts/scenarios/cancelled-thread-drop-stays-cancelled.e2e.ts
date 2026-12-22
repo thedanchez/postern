@@ -4,14 +4,14 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 test(
   "Cancelling a file drop's navigation leaves the thread composer empty",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo");
-    await t3.thread({ project, title: "Drop destination", messages: ["Destination message"] });
+  async ({ postern, app, browser, screen }) => {
+    const project = await postern.project("demo");
+    await postern.thread({ project, title: "Drop destination", messages: ["Destination message"] });
     const file = `${T3_HOME}/workflows/drop-test.ts`;
     await runPromise(
       FileSystem.FileSystem.use((fs) =>
@@ -48,7 +48,7 @@ test(
           }).pipe(Effect.scoped),
         ),
     };
-    await t3.open("/workflows?definitions=true&file=drop-test.ts");
+    await postern.open("/workflows?definitions=true&file=drop-test.ts");
     const editor = browser.locator('[contenteditable="true"]');
     await editor.focus();
     await browser.keyboard.press("Control+Home");

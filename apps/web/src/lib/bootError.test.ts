@@ -14,16 +14,18 @@ const notOnPath = (launcherPath: string | null): DesktopCliCommandState => ({
 });
 
 describe("resolveTriageCommand", () => {
-  it("prefers t3 on PATH, then the desktop launcher", async () => {
-    const onPath = { ...notOnPath("/home/me/.t3/bin/t3"), onPath: true };
-    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe("t3 triage");
+  it("prefers postern on PATH, then the desktop launcher", async () => {
+    const onPath = { ...notOnPath("/home/me/.postern/bin/postern"), onPath: true };
+    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe(
+      "postern triage",
+    );
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.t3/bin/t3"))),
-    ).resolves.toBe("/home/me/.t3/bin/t3 triage");
+      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.postern/bin/postern"))),
+    ).resolves.toBe("/home/me/.postern/bin/postern triage");
   });
 
   it("in WSL-only mode runs the Windows launcher whatever the distro's PATH says", async () => {
-    const launcher = "C:\\Users\\me\\.t3\\bin\\t3.cmd";
+    const launcher = "C:\\Users\\me\\.postern\\bin\\postern.cmd";
     for (const onPath of [false, true]) {
       const state = { ...notOnPath(launcher), onPath, wslDistro: "Ubuntu" };
       await expect(resolveTriageCommand(desktopWith(async () => state))).resolves.toBe(
@@ -45,14 +47,14 @@ const environment: BootErrorEnvironment = {
 describe("buildErrorReport", () => {
   it("drops hosts and tokens from URLs in the error", () => {
     const error = new TypeError(
-      "Failed to fetch dynamically imported module: http://studio.tail1234.ts.net:3773/assets/a.js?pair=SECRET#token=SECRET",
+      "Failed to fetch dynamically imported module: http://studio.tail1234.ts.net:4773/assets/a.js?pair=SECRET#token=SECRET",
       {
         cause: new Error(
-          "ws://studio.tail1234.ts.net:3773/ws?token=SECRET closed, main-a.js?sig=SECRET",
+          "ws://studio.tail1234.ts.net:4773/ws?token=SECRET closed, main-a.js?sig=SECRET",
         ),
       },
     );
-    error.stack = `TypeError: ${error.message}\n    at http://studio.tail1234.ts.net:3773/src/main.tsx?t=1:10:5`;
+    error.stack = `TypeError: ${error.message}\n    at http://studio.tail1234.ts.net:4773/src/main.tsx?t=1:10:5`;
     const report = buildErrorReport(error, environment);
     expect(report).not.toContain("SECRET");
     expect(report).not.toContain("tail1234");

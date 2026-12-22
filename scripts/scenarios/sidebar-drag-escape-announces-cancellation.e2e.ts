@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./postern.ts";
 
 test(
   "Escape reports the sidebar drag canceled before the mouse is released",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
-    await t3.open("/settings/appearance");
+  async ({ postern, app, browser, screen }) => {
+    await postern.project("demo");
+    await postern.open("/settings/appearance");
     await screen.getByRole("button", "Customize", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Sidebar thread rows");
     await dialog.getByRole("button", "Move Thread title", { exact: true }).waitFor();

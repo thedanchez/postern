@@ -460,7 +460,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const labelOnly = item !== undefined && inspectorRepeatsLabel(item, previewText);
   // An opened edit row wraps a cut-off file name, since its panel no longer repeats the path.
   const opensFileName = expanded && item?.type === "file_change";
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- only layout knows whether the label fits on one line
+  // oxlint-disable-next-line postern/no-unreasoned-state-sync -- only layout knows whether the label fits on one line
   useLayoutEffect(() => {
     const label = labelRef.current;
     const measures = labelOnly ? !expanded : opensFileName && !labelCutOff;

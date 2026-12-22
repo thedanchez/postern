@@ -12,7 +12,7 @@ import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 import { APP_DIR, T3_HOME } from "../e2e.config.ts";
 import { run, ScenarioError } from "./shell.ts";
 import { prepareHome, SCENARIO_MACHINE_ENV, start } from "./start-app.ts";
-import { makeState, runPromise, test, WEB } from "./t3.ts";
+import { makeState, runPromise, test, WEB } from "./postern.ts";
 
 const HOST = "github.scenario.invalid";
 const SCOPE = "scenario/demo";
@@ -133,7 +133,7 @@ function startFixtureServer(webOrigin: string) {
           HOME,
           GH_HOST: HOST,
           GH_ENTERPRISE_TOKEN: "scenario-only-token",
-          T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+          POSTERN_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
         },
         onLine: (line) => {
           const value = /^Token:\s*(\S+)/.exec(line)?.[1];
@@ -158,8 +158,8 @@ function startFixtureServer(webOrigin: string) {
 test(
   "A closing pull request remains visible after its timeline reference ages out",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const workspace = await t3.project("Release");
+  async ({ postern, app, browser, screen }) => {
+    const workspace = await postern.project("Release");
     const server = startFixtureServer(app.baseUrl ?? "");
     try {
       const { origin, token } = await server.ready;
@@ -176,7 +176,7 @@ test(
       const projectId = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!projectId) throw new Error("The fixture project was not added.");
       const { environmentId } = await runPromise(
-        HttpClient.get(`${origin}/.well-known/t3/environment`).pipe(
+        HttpClient.get(`${origin}/.well-known/postern/environment`).pipe(
           Effect.flatMap(HttpClientResponse.filterStatusOk),
           Effect.flatMap(
             HttpClientResponse.schemaBodyJson(Schema.Struct({ environmentId: Schema.String })),
@@ -193,7 +193,7 @@ test(
         selectedProjectId: projectId,
       });
 
-      await t3.open("/settings/connections");
+      await postern.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");

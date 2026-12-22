@@ -181,7 +181,7 @@ function sidebarOutlines(
   return result;
 }
 
-const COLLAPSED_GROUPS_KEY = "t3code:sidebar:collapsed-groups";
+const COLLAPSED_GROUPS_KEY = "postern:sidebar:collapsed-groups";
 const CollapsedGroupIds = Schema.Array(Schema.String);
 const MAX_COLLAPSED_GROUPS = 200;
 const NO_COLLAPSED_GROUPS: ReadonlyArray<string> = [];
@@ -330,7 +330,7 @@ export function SidebarThreadGroup(props: {
   const [cutOffName, setCutOffName] = useState<string | null>(null);
   const dragging = isDragging && !props.contextDrag;
   const offset = dragging ? (transform?.y ?? 0) : null;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- publishes the lifted heading's offset to its member rows, so they move in the same frame
+  // oxlint-disable-next-line postern/no-unreasoned-state-sync -- publishes the lifted heading's offset to its member rows, so they move in the same frame
   useLayoutEffect(() => {
     const keys = new Set(
       members.map((t) => scopedThreadKey(scopeThreadRef(t.environmentId, t.id))),

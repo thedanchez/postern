@@ -9,11 +9,11 @@ const PROMPT = `${KEPT}😀 and the rest of the prompt`;
 test(
   "An unsent new-task draft's row title ends without a broken character",
   IOS,
-  async ({ t3, app, screen, device }) => {
-    await t3.project("demo");
+  async ({ postern, app, screen, device }) => {
+    await postern.project("demo");
     // A local simulator keeps the last run's drafts.
     await app.clearState().catch(() => {});
-    await t3.open();
+    await postern.open();
 
     await screen.getByRole("button", "New chat").tap({ timeout: 120_000 });
     const composer = screen.getByRole("textbox", "Ask anything");

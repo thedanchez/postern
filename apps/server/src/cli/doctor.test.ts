@@ -40,7 +40,7 @@ const makeBootServiceLayer = (stateDir: string, calls: Array<string>) =>
       yield* fs.writeFileString(
         unitPath,
         BootService.renderBootServiceUnit({
-          program: ["/usr/bin/t3", "__service-launcher"],
+          program: ["/usr/bin/postern", "__service-launcher"],
           baseDir: stateDir,
           logPath: path.join(stateDir, BootService.BOOT_SERVICE_LOG_FILE),
           unitPath,
@@ -129,8 +129,8 @@ it.effect("doctor --dry-run leaves the data directory and uploads alone", () =>
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              T3CODE_PORT: "3773",
-              T3CODE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              POSTERN_PORT: "4773",
+              POSTERN_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -169,8 +169,8 @@ it.effect("doctor names a settings file the server rejects, and why", () =>
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              T3CODE_PORT: "3773",
-              T3CODE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              POSTERN_PORT: "4773",
+              POSTERN_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -259,7 +259,7 @@ it.effect(
       calls.length = 0;
       const state = yield* makePersistedServerRuntimeState({
         config: { host: undefined, devUrl: undefined },
-        port: 3773,
+        port: 4773,
       });
       const refused = yield* Effect.scoped(
         acquireServerOwnership(serverRuntimeStatePath).pipe(
@@ -269,7 +269,7 @@ it.effect(
       ).pipe(Effect.flip);
       assert.equal(
         refused.message,
-        `Stop T3 Code server process ${state.pid}, which the background service did not start, before repairing the database.`,
+        `Stop Postern server process ${state.pid}, which the background service did not start, before repairing the database.`,
       );
       assert.deepEqual(calls, ["pause", "resume"]);
     }).pipe(Effect.provide(layerHost)),

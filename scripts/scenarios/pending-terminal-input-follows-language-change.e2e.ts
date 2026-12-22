@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./postern.ts";
 
 test(
   "Language changes update the same terminal input during and after setup",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo");
-    const thread = await t3.thread({ project, title: "Terminal work", messages: ["Start"] });
-    await t3.open(thread);
+  async ({ postern, app, browser, screen }) => {
+    const project = await postern.project("demo");
+    const thread = await postern.thread({ project, title: "Terminal work", messages: ["Start"] });
+    await postern.open(thread);
 
     await browser.evaluate(() => {
       const load = FontFace.prototype.load;

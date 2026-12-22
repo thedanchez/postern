@@ -1720,7 +1720,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             ...options.environment,
             ...ProviderAdapter.runtimePolicyEnvironment(input.runtimePolicy),
             // PortScanner.AGENT_THREAD_ENV, as a literal because this package cannot reach apps/server.
-            T3CODE_THREAD_ID: input.threadId,
+            POSTERN_THREAD_ID: input.threadId,
           },
           mcpSession,
         );
@@ -2458,7 +2458,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
               driver: MUSE_PROVIDER,
               providerThreadId: args.providerThread.id,
               checkpointId: args.target.checkpointId,
-              cause: "Muse Code does not support conversation rollback in T3 Code.",
+              cause: "Muse Code does not support conversation rollback in Postern.",
             }),
           ),
         forkThread: (args) =>
@@ -2466,7 +2466,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             new ProviderAdapter.ProviderAdapterForkThreadError({
               driver: MUSE_PROVIDER,
               providerThreadId: args.sourceProviderThread.id,
-              cause: "Muse Code does not support native forks in T3 Code.",
+              cause: "Muse Code does not support native forks in Postern.",
             }),
           ),
       };

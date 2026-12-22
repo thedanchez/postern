@@ -133,7 +133,7 @@ export function WorkflowsPage() {
   };
   const sidebar = useSidebar();
   // Workflows wants the width the threads sidebar takes, in either view; leaving gives it back.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- collapses the app sidebar while Workflows is open and restores it after
+  // oxlint-disable-next-line postern/no-unreasoned-state-sync -- collapses the app sidebar while Workflows is open and restores it after
   useEffect(() => {
     const wasOpen = sidebar.open && !sidebar.isMobile;
     if (wasOpen) sidebar.setOpen(false);
@@ -288,7 +288,7 @@ export function WorkflowsPage() {
                 <SelectTrigger
                   size="sm"
                   className="w-auto max-w-72"
-                  aria-label={gt({ context: "a T3 Code server to pick" })`Environment`}
+                  aria-label={gt({ context: "a Postern server to pick" })`Environment`}
                 >
                   <SelectValue>
                     {away ??

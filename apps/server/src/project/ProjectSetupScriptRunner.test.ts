@@ -111,7 +111,7 @@ const makeHarness = Effect.fn(function* (options: {
   const tempRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-setup-runner-" });
   const logsDir = path.join(tempRoot, "logs");
   const projectRoot = path.join(tempRoot, "repo");
-  const worktreePath = path.join(projectRoot, ".t3", "worktrees", "feature");
+  const worktreePath = path.join(projectRoot, ".postern", "worktrees", "feature");
   yield* fs.makeDirectory(worktreePath, { recursive: true });
 
   const listeners = new Set<(event: TerminalEvent) => Effect.Effect<void>>();

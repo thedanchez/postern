@@ -6,7 +6,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const PLAN = "```md\n```\u00a0\n# Sample heading\n```\n\n# Release plan\n\nRun a smoke check.";
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
@@ -38,8 +38,8 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "A proposed plan title skips sample headings inside code fences",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo", { "plan-agent.mjs": ACP });
+  async ({ postern, app, browser, screen }) => {
+    const project = await postern.project("demo", { "plan-agent.mjs": ACP });
     const restoreSettings = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -104,7 +104,7 @@ test(
         ]),
       );
       const { threadId } = JSON.parse(started.stdout) as { threadId: string };
-      await t3.open({ threadId });
+      await postern.open({ threadId });
       await screen.getByRole("button", "Plan actions").waitFor();
       await app.screenshot("proposed-plan-title");
       await expect(browser.locator("h3[data-thread-find-text]")).toHaveText("Release plan");

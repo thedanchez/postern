@@ -57,7 +57,7 @@ describe("splitPromptIntoComposerSegments", () => {
   });
 
   it("collapses the entire saved key reference without turning the file into a link", () => {
-    const file = "/home/me/.t3/userdata/secrets/files/0439a05833b753350439a05833b75335";
+    const file = "/home/me/.postern/userdata/secrets/files/0439a05833b753350439a05833b75335";
     const prompt = `Use ${pastedSecretReference("OPENROUTER_API_KEY", file)} and ${pastedSecretReference("EXAMPLE", "/etc/hosts")}`;
     const segments = splitPromptIntoComposerSegments(prompt);
     expect(segments.filter((segment) => segment.type !== "text")).toEqual([

@@ -119,9 +119,9 @@ const layerConfig = Config.layerTest(process.cwd(), { prefix: "host-resources-" 
 
 const GiB = 1024 ** 3;
 const MiB = 1024 ** 2;
-const cgroup = "/sys/fs/cgroup/t3.slice/server.scope";
+const cgroup = "/sys/fs/cgroup/postern.slice/server.scope";
 const unlimitedCgroup = {
-  "/proc/self/cgroup": ["0::/t3.slice/server.scope\n"],
+  "/proc/self/cgroup": ["0::/postern.slice/server.scope\n"],
   "/proc/meminfo": [`MemTotal: ${4 * 1024 * 1024} kB\nMemAvailable: ${2 * 1024 * 1024} kB\n`],
   [`${cgroup}/cpu.max`]: ["max 100000\n"],
   [`${cgroup}/cpu.stat`]: ["usage_usec 5000000\n"],
@@ -266,8 +266,8 @@ describe("HostResources.layer", () => {
           },
         },
         realPaths: {
-          [config.baseDir]: "/work/.t3",
-          [config.worktreesDir]: "/work/.t3/worktrees",
+          [config.baseDir]: "/work/.postern",
+          [config.worktreesDir]: "/work/.postern/worktrees",
         },
       });
       const mountInfo = [
@@ -564,7 +564,7 @@ describe("host mount parsers", () => {
       "60 48 7:0 / /snap/core/1 ro,nodev - squashfs /dev/loop0 ro",
       "62 48 8:16 / /mnt/readonly ro,relatime - ext4 /dev/sdb1 ro",
       "67 48 252:4 / /work rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
-      "395 48 252:4 /.t3 /home/theo/.t3 rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
+      "395 48 252:4 /.postern /home/theo/.postern rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
       "410 48 0:45 / /run/media/theo/My\\040Drive rw,relatime - exfat /dev/sdc1 rw",
       "420 48 0:51 /@ /mnt/btrfs rw,relatime - btrfs /dev/nvme1n1p1 rw",
       "421 48 0:52 /@home /mnt/btrfs/home rw,relatime - btrfs /dev/nvme1n1p1 rw",
@@ -574,7 +574,10 @@ describe("host mount parsers", () => {
     ].join("\n");
 
     expect(
-      HostResources.parseLinuxMounts(mountInfo, ["/home/theo/.t3", "/home/theo/.t3/worktrees"]),
+      HostResources.parseLinuxMounts(mountInfo, [
+        "/home/theo/.postern",
+        "/home/theo/.postern/worktrees",
+      ]),
     ).toEqual([
       { mount: "/", isT3Storage: false },
       { mount: "/work", isT3Storage: true },
@@ -597,7 +600,7 @@ describe("host mount parsers", () => {
 
     expect(
       HostResources.parseDarwinMounts(mountOutput, [
-        "/System/Volumes/Data/Users/theo/.t3",
+        "/System/Volumes/Data/Users/theo/.postern",
         "/Volumes/Samsung T7/worktrees",
       ]),
     ).toEqual([
@@ -714,7 +717,7 @@ describe("pressure levels", () => {
 });
 
 describe("HostResources pressure on Linux", () => {
-  const scope = "/agents/owned/t3code-claude-0123abcd.scope";
+  const scope = "/agents/owned/postern-claude-0123abcd.scope";
   const pressured = (
     overrides: Record<string, ReadonlyArray<string>>,
     probes: ReturnType<typeof makeHostProbes> = makeHostProbes(),

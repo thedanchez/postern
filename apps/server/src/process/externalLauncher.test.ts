@@ -145,7 +145,7 @@ it.effect.each([
       module: "ChildProcess",
       method: "spawn",
     });
-    const target = "http://localhost:3773";
+    const target = "http://localhost:4773";
     const spawned: ChildProcess.StandardCommand[] = [];
     yield* ExternalLauncher.ExternalLauncher.use((launcher) => launcher.launchBrowser(target)).pipe(
       Effect.provide(
@@ -314,7 +314,7 @@ it.effect.skipIf(windowsHost)(
       const codePath = path.join(binDir, "code");
       yield* fileSystem.writeFileString(codePath, "#!/bin/sh\n");
       yield* fileSystem.chmod(codePath, 0o755);
-      const appDir = "/tmp/.mount_T3-CodeAbc";
+      const appDir = "/tmp/.mount_PosternAbc";
 
       const spawned: ChildProcess.StandardCommand[] = [];
       yield* Effect.gen(function* () {
@@ -332,9 +332,9 @@ it.effect.skipIf(windowsHost)(
         Effect.provideService(HostProcess.Environment, {
           PATH: `${appDir}/usr/bin:${binDir}`,
           DISPLAY: ":0",
-          APPIMAGE: "/home/user/T3-Code.AppImage",
+          APPIMAGE: "/home/user/Postern.AppImage",
           APPDIR: appDir,
-          ARGV0: "/home/user/T3-Code.AppImage",
+          ARGV0: "/home/user/Postern.AppImage",
           OWD: "/home/user",
         }),
       );
@@ -673,7 +673,7 @@ it.effect.skipIf(windowsHost)(
         yield* fileSystem.chmod(filePath, 0o755);
       }
 
-      const target = "/home/t3/workspace [draft]/author's ‘$media/clip|draft.mp4";
+      const target = "/home/postern/workspace [draft]/author's ‘$media/clip|draft.mp4";
       let spawned: ChildProcess.StandardCommand | undefined;
       const result = yield* Effect.gen(function* () {
         const launcher = yield* ExternalLauncher.ExternalLauncher;
@@ -708,11 +708,11 @@ it.effect.skipIf(windowsHost)(
       assert.include(decodedCommand, "'Directory', 'Folder'");
       assert.include(
         decodedCommand,
-        "Invoke-Item -LiteralPath '\\\\wsl.localhost\\Ubuntu-24.04\\home\\t3\\workspace [draft]\\author''s ‘‘$media'",
+        "Invoke-Item -LiteralPath '\\\\wsl.localhost\\Ubuntu-24.04\\home\\postern\\workspace [draft]\\author''s ‘‘$media'",
       );
       assert.include(
         decodedCommand,
-        "'\\\\wsl.localhost\\Ubuntu-24.04\\home\\t3\\workspace [draft]\\author''s ‘‘$media\\clip|draft.mp4'",
+        "'\\\\wsl.localhost\\Ubuntu-24.04\\home\\postern\\workspace [draft]\\author''s ‘‘$media\\clip|draft.mp4'",
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
@@ -875,7 +875,7 @@ it.effect.each([
       return yield* launcher
         .launchEditor({
           editor: "file-manager",
-          cwd: "C:/Users/t3/my project/a,b.ts",
+          cwd: "C:/Users/postern/my project/a,b.ts",
           reveal: true,
         })
         .pipe(Effect.exit);
@@ -887,7 +887,7 @@ it.effect.each([
         layerTest({
           platform: "win32",
           env: { PATH: binDir, PATHEXT: ".COM;.EXE;.BAT;.CMD", SYSTEMROOT: "C:\\Windows" },
-          existingPaths: ["C:/Users/t3/my project/a,b.ts"],
+          existingPaths: ["C:/Users/postern/my project/a,b.ts"],
           onSpawn: (command) => spawned.push(command),
           revealInDesktopApp: (path) => {
             desktopReveals.push(path);
@@ -925,16 +925,16 @@ it.effect.each([
     assert.deepEqual(
       desktopReveals,
       testCase.reveal === "explorer" || testCase.reveal === "desktop-select"
-        ? ["C:\\Users\\t3\\my project\\a,b.ts"]
+        ? ["C:\\Users\\postern\\my project\\a,b.ts"]
         : [],
     );
     assert.deepEqual(
       verbatim,
       testCase.reveal === "explorer"
-        ? [["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\t3\\my project\\a,b.ts"']]]
+        ? [["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\postern\\my project\\a,b.ts"']]]
         : [],
     );
-    assert.deepEqual(folderOpens, "opener" in testCase ? ["C:\\Users\\t3\\my project"] : []);
+    assert.deepEqual(folderOpens, "opener" in testCase ? ["C:\\Users\\postern\\my project"] : []);
     if (testCase.reveal === "no-desktop") {
       assert.isTrue(Exit.isFailure(exit));
       if (Exit.isFailure(exit)) {
@@ -1047,7 +1047,7 @@ it.effect(
             return yield* launcher
               .launchEditor({
                 editor: "file-manager",
-                cwd: "C:/Users/t3/my project/a,b.ts",
+                cwd: "C:/Users/postern/my project/a,b.ts",
                 reveal: true,
               })
               .pipe(Effect.exit);
@@ -1059,7 +1059,7 @@ it.effect(
               layerTest({
                 platform: "win32",
                 env: { PATH: binDir, PATHEXT: ".COM;.EXE;.BAT;.CMD", SYSTEMROOT: "C:\\Windows" },
-                existingPaths: ["C:/Users/t3/my project/a,b.ts"],
+                existingPaths: ["C:/Users/postern/my project/a,b.ts"],
                 nativeProbes,
                 onSpawn: (command) => spawned.push(command),
                 ...(options.spawnResult ? { spawnResult: options.spawnResult } : {}),
@@ -1087,7 +1087,7 @@ it.effect(
       assert.isTrue(Exit.isSuccess(stock.exit));
       assert.deepEqual(stock.spawned, []);
       assert.deepEqual(stock.verbatim, [
-        ["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\t3\\my project\\a,b.ts"']],
+        ["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\postern\\my project\\a,b.ts"']],
       ]);
 
       // Session 0 fails immediately with ExternalLauncherNoDesktopSessionError and zero spawns.
@@ -1116,7 +1116,7 @@ it.effect(
       );
       assert.isTrue(Exit.isSuccess(replaced.exit));
       assert.deepEqual(replaced.spawned, []);
-      assert.deepEqual(replaced.folderOpens, ["C:\\Users\\t3\\my project"]);
+      assert.deepEqual(replaced.folderOpens, ["C:\\Users\\postern\\my project"]);
 
       // Runtime koffi load failure falls back cleanly to tasklist.exe and reg.exe.
       const brokenKoffi = ExternalLauncher.makeWindowsNativeProbes(() => {

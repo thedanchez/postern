@@ -129,7 +129,7 @@ it.effect("list includes delegated threads across pages and still leaves out sub
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
       ),
     ),
   ),
@@ -238,7 +238,7 @@ it.effect("list --json lists every pull request linked to a thread, not the 5-en
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
       ),
     ),
   ),
@@ -320,7 +320,7 @@ it.effect("list shows that a thread is waiting for an answer, not only that it i
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
       ),
     ),
   ),
@@ -392,7 +392,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
     }
     assert.strictEqual((yield* TestConsole.logLines).at(-1), "Answered.");
 
-    const unanswered = `Thread ${threadId} is waiting on a question this message does not answer. Answer it in T3 Code.`;
+    const unanswered = `Thread ${threadId} is waiting on a question this message does not answer. Answer it in Postern.`;
     for (const { pending, message, detail } of [
       {
         pending: [
@@ -400,7 +400,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
           { id: "size", options: [] },
         ],
         message: "blue",
-        detail: `Thread ${threadId} is waiting on 2 questions. Answer them in T3 Code.`,
+        detail: `Thread ${threadId} is waiting on 2 questions. Answer them in Postern.`,
       },
       { pending: [fixed], message: "red", detail: unanswered },
       { pending: [fixed], message: "blue ", detail: unanswered },
@@ -431,7 +431,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
       ),
     ),
   ),
@@ -509,7 +509,7 @@ it.effect("list resolves external tracked folders without overriding registered 
     yield* list(path.join(external, "src", "not-created.ts"));
     assert.deepStrictEqual(calls, [first.id, first.id]);
     const notFound = yield* Effect.flip(list(unrelated));
-    assert.include(notFound.message, "No T3 Code project matches");
+    assert.include(notFound.message, "No Postern project matches");
 
     projects = [first, other];
     const ambiguous = yield* Effect.flip(list());
@@ -674,7 +674,7 @@ it.effect(
           NodeServices.layer,
           NodeCrypto.layer,
           NetService.layer,
-          ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+          ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
         ),
       ),
     ),
@@ -919,7 +919,7 @@ it.effect("configure sets the model, then prints what the thread now uses", () =
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { POSTERN_PORT: "4773" } })),
       ),
     ),
   ),
@@ -1065,9 +1065,9 @@ it.live("resolves a path inside a git worktree of the project's repository to th
     yield* fileSystem.writeFileString(path.join(repo, "pkg", "index.ts"), "export {};\n");
     yield* git(repo, ["init", "--quiet", "-b", "main"]);
     yield* commitAll(repo);
-    yield* git(repo, ["worktree", "add", "--quiet", "-b", "t3/8ff64c24", worktree]);
+    yield* git(repo, ["worktree", "add", "--quiet", "-b", "postern/8ff64c24", worktree]);
     yield* git(repo, ["worktree", "add", "--quiet", "-b", "feature", feature]);
-    yield* git(feature, ["worktree", "add", "--quiet", "-b", "t3/1a2b3c4d", featureWorktree]);
+    yield* git(feature, ["worktree", "add", "--quiet", "-b", "postern/1a2b3c4d", featureWorktree]);
 
     const project = (id: string, workspaceRoot: string) => ({
       id: ProjectId.make(id),

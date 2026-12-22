@@ -4,7 +4,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./t3.ts";
+import { runPromise, test, WEB } from "./postern.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -13,8 +13,8 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Maintenance reflects edits to a symlinked settings file after restoring its directory",
   WEB,
-  async ({ t3, app, screen }) => {
-    await t3.project("settings-restore");
+  async ({ postern, app, screen }) => {
+    await postern.project("settings-restore");
     const settingsPath = `${T3_HOME}/userdata/settings.json`;
     const active = `${T3_HOME}/active-settings`;
     const previous = `${T3_HOME}/old-settings`;
@@ -44,7 +44,7 @@ test(
       }),
     );
     try {
-      await t3.open("/settings/maintenance");
+      await postern.open("/settings/maintenance");
       const days = screen.getByLabel("Delete old rotated logs in days");
       await days.scrollIntoView();
       await expect(days).toHaveValue("5");

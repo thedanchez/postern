@@ -1,24 +1,24 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./postern.ts";
 
 test(
   "A BOM-prefixed paste keeps its fenced thread link literal and chips the link after it",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo");
-    const linked = await t3.thread({
+  async ({ postern, app, browser, screen }) => {
+    const project = await postern.project("demo");
+    const linked = await postern.thread({
       project,
       title: "Release notes",
       messages: ["Draft the notes"],
     });
-    const thread = await t3.thread({
+    const thread = await postern.thread({
       project,
       title: "Follow-up",
       messages: ["Start a follow-up"],
     });
-    await t3.open(thread);
+    await postern.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
     await browser.evaluate((threadId: string) => {

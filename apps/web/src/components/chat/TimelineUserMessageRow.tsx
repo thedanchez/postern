@@ -684,7 +684,7 @@ function UserTimelineRow({
   const userMessage = resolveUserMessagePresentation(row.message);
   const ownerAuthor =
     use(OwnerMessageAuthorContext) ?? gt({ context: "author of the user's own message" })`You`;
-  const author = userMessage.attribution === "t3code" ? "T3 Code" : ownerAuthor;
+  const author = userMessage.attribution === "postern" ? "Postern" : ownerAuthor;
   // Messages from other agents fold to one line so the user's own messages stay easy to find.
   const folded = userMessage.attribution === "agent";
   const [expanded, setExpanded] = useState(false);
@@ -1138,12 +1138,12 @@ function UserTimelineRow({
       className="group @container flex flex-col items-end gap-1"
       data-user-message-attribution={folded ? "agent" : undefined}
     >
-      {userMessage.attribution === "t3code" ? (
+      {userMessage.attribution === "postern" ? (
         <p
           className="me-1 text-2xs text-muted-foreground/70"
-          data-user-message-attribution="t3code"
+          data-user-message-attribution="postern"
         >
-          <T>Sent by T3 Code</T>
+          <T>Sent by Postern</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}

@@ -309,7 +309,7 @@ const RPC_METHODS_WITH_TRACING_DISABLED: ReadonlySet<string> = new Set([
 
 /** Add after RpcScopeAuthorization to wrap authorization and record rejected calls. */
 export class RpcInstrumentation extends RpcMiddleware.Service<RpcInstrumentation>()(
-  "t3/server/RpcInstrumentation",
+  "postern/server/RpcInstrumentation",
 ) {}
 
 const MAX_USER_AGENT_LENGTH = 256;
@@ -324,7 +324,7 @@ export const makeRpcInstrumentationLayer = (client: {
     ...(client.userAgent
       ? { "user_agent.original": client.userAgent.slice(0, MAX_USER_AGENT_LENGTH) }
       : {}),
-    ...(client.surface === undefined ? {} : { "t3.client.surface": client.surface }),
+    ...(client.surface === undefined ? {} : { "postern.client.surface": client.surface }),
   };
   return Layer.succeed(RpcInstrumentation)((effect, { rpc }) => {
     const method = rpc._tag;

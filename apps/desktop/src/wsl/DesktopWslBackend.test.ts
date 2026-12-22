@@ -53,9 +53,9 @@ const primarySnapshot: DesktopBackendSnapshot = {
 const layerServerExposure = Layer.succeed(DesktopServerExposure.DesktopServerExposure, {
   getState: Effect.die("unexpected getState"),
   backendConfig: Effect.succeed({
-    port: 3773,
+    port: 4773,
     bindHost: "127.0.0.1",
-    httpBaseUrl: new URL("http://127.0.0.1:3773"),
+    httpBaseUrl: new URL("http://127.0.0.1:4773"),
     tailscaleServeEnabled: false,
     tailscaleServePort: 443,
   }),
@@ -151,7 +151,7 @@ describe("DesktopWslBackend", () => {
 
       yield* recordOwnershipFailure({});
       const refusal = yield* backend.lastPreflightError;
-      assert.include(Option.getOrThrow(refusal), "Another T3 Code server");
+      assert.include(Option.getOrThrow(refusal), "Another Postern server");
       yield* backend.reconcile;
       assert.equal(startCount, 1);
       assert.deepEqual(yield* backend.lastPreflightError, refusal);

@@ -4,13 +4,13 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 test(
   "Reopen Closed Tab restores a closed workflow run",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
+  async ({ postern, app, browser, screen }) => {
+    await postern.project("demo");
     let previous: boolean | undefined;
     await using _cleanup = {
       [Symbol.asyncDispose]: () =>
@@ -42,7 +42,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await t3.open("/workflows");
+    await postern.open("/workflows");
     const run = screen.getByRole("heading", "Quarterly report", { exact: true });
     await run.waitFor();
     await screen.getByRole("button", "Close Quarterly report").tap();

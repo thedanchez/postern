@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 declare global {
   interface Window {
@@ -24,8 +24,8 @@ const definition = (
 test(
   "Deleting one workflow file leaves the next file open",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
+  async ({ postern, app, browser, screen }) => {
+    await postern.project("demo");
     let previous: boolean | undefined;
     await using _cleanup = {
       [Symbol.asyncDispose]: () =>
@@ -82,7 +82,7 @@ test(
       };
     });
 
-    await t3.open("/workflows?definitions=true&file=archive.ts");
+    await postern.open("/workflows?definitions=true&file=archive.ts");
     await screen.getByRole("button", "Delete", { exact: true }).tap();
     await screen.getByRole("alertdialog").getByRole("button", "Confirm", { exact: true }).tap();
     await browser.evaluate(() => window.pendingWorkflowDelete.requested.then(() => null));

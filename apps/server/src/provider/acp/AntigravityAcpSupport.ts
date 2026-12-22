@@ -41,7 +41,7 @@ import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import { ANTIGRAVITY_PLUGIN_MANIFEST_PATHS } from "../Drivers/AntigravitySkills.ts";
 import {
   antigravityModelOptions,
-  antigravityServesT3Code,
+  antigravityServesPostern,
   antigravitySessionMode,
   antigravityThinkingConfig,
   compareAntigravityVersions,
@@ -51,7 +51,7 @@ import {
 } from "./AntigravityConfig.ts";
 export {
   antigravityModelOptions,
-  antigravityServesT3Code,
+  antigravityServesPostern,
   antigravitySessionMode,
   antigravityThinkingConfig,
   legacyAntigravityFamily,
@@ -172,7 +172,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
       cancelBehavior: "wait-for-prompt",
       // agy 1.5.22 advertises no mcpCapabilities but accepts the user's HTTP MCP servers.
       acceptsUnadvertisedHttpMcp: true,
-      clientInfo: { name: "t3-code", title: "T3 Code", version: packageJson.version },
+      clientInfo: { name: "t3-code", title: "Postern", version: packageJson.version },
       sessionMeta: (initializeResult) =>
         antigravitySessionMeta(
           initializeResult,

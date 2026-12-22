@@ -128,7 +128,7 @@ describe("observability", () => {
         const span = yield* Effect.makeSpan(name).pipe(
           Effect.provideService(Tracer.Tracer, tracer),
         );
-        if (name === "routine") span.attribute("t3.trace.routine", true);
+        if (name === "routine") span.attribute("postern.trace.routine", true);
         else if (name !== "other") span.attribute("db.system.name", "sqlite");
         if (name === "logged") span.event("diagnostic", span.status.startTime);
         span.end(
@@ -307,7 +307,7 @@ describe("observability", () => {
         const url = "/ws?wsTicket=ticket-secret&dpop=proof-secret&clientSurface=web";
 
         yield* Effect.annotateCurrentSpan({
-          "url.full": `http://127.0.0.1:3773${url}`,
+          "url.full": `http://127.0.0.1:4773${url}`,
           "url.query": url.slice(4),
         }).pipe(
           Effect.withSpan("GET", { kind: "server" }),
@@ -406,8 +406,8 @@ describe("OtlpHeadersFromString", () => {
   it.each([
     {
       name: "decodes percent-encoded values",
-      input: "authorization=Basic%20abc%3D%3D,x-tenant=t3",
-      expected: { authorization: "Basic abc==", "x-tenant": "t3" },
+      input: "authorization=Basic%20abc%3D%3D,x-tenant=postern",
+      expected: { authorization: "Basic abc==", "x-tenant": "postern" },
     },
     {
       name: "keeps literal equals signs inside a value",

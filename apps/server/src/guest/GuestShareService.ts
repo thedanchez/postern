@@ -220,7 +220,7 @@ export class GuestShareService extends Context.Service<
       path: string,
     ) => Effect.Effect<{ readonly path: string; readonly mimeType: string }, GuestShareAccessError>;
   }
->()("t3/guest/GuestShareService") {}
+>()("postern/guest/GuestShareService") {}
 
 /** A reply a guest's stream sent, with its image sources once a media request parsed them. */
 interface SentReply {
@@ -412,11 +412,11 @@ const make = Effect.gen(function* () {
         expiresAt,
       })
       .pipe(
-        // oxlint-disable-next-line t3code/require-error-cause -- RPC wire error that carries only a reason code clients match on
+        // oxlint-disable-next-line postern/require-error-cause -- RPC wire error that carries only a reason code clients match on
         Effect.mapError(() => new GuestShareCreateError({ reason: "thread_unavailable" })),
       );
     const { thread } = yield* orchestrator.getThreadRecords(input.threadId, []).pipe(
-      // oxlint-disable-next-line t3code/require-error-cause -- RPC wire error that carries only a reason code clients match on
+      // oxlint-disable-next-line postern/require-error-cause -- RPC wire error that carries only a reason code clients match on
       Effect.mapError(() => new GuestShareCreateError({ reason: "read_failed" })),
     );
     if (!thread.guestShare || thread.guestShare.id !== shareId) {

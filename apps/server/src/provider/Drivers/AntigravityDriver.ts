@@ -55,7 +55,7 @@ import {
   antigravityExpandsSkillsConfigHome,
   antigravityModelOptions,
   AntigravityProviderCapabilities,
-  antigravityServesT3Code,
+  antigravityServesPostern,
   antigravitySessionMode,
   isAntigravityTextGenerationAvailable,
   legacyAntigravityFamily,
@@ -722,11 +722,11 @@ export const AntigravityDriver: ProviderDriver<
         action,
       });
       if (refused) return refused;
-      if (!antigravityServesT3Code(version)) {
+      if (!antigravityServesPostern(version)) {
         return new ProviderSetupError({
           instanceId,
           operation: "runtime",
-          detail: `Antigravity ${version} only serves allowlisted editors, not T3 Code. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
+          detail: `Antigravity ${version} only serves allowlisted editors, not Postern. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
         });
       }
     });

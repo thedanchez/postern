@@ -308,7 +308,7 @@ it("opens Edit on the first destination prompt and only offers a conversation re
         parentCheckpointId: null,
         ordinalWithinScope: 1,
         appRunOrdinal: null,
-        ref: CheckpointRef.make("refs/t3/baseline"),
+        ref: CheckpointRef.make("refs/postern/baseline"),
         status: "ready" as const,
         files: [],
         capturedAt,
@@ -2373,7 +2373,7 @@ it("shows an approval's characters that a screen would not draw, and the beginni
   expect(cut!.textContent).not.toContain("Scroll to read");
 });
 
-it("shows T3 Code's push hooks approval as its own question and another server's as before", async () => {
+it("shows Postern's push hooks approval as its own question and another server's as before", async () => {
   setup();
   const fixture = makeStreamingTimelineFixture();
   const sentence =

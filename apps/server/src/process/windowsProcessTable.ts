@@ -23,7 +23,7 @@ export interface WindowsProcessTableEntry {
 
 /** Lazily loads `ffi-rs` and opens kernel32 on first use; returns null if unavailable. */
 export const NativeBinding = Context.Reference<typeof import("ffi-rs") | null>(
-  "t3/process/windowsProcessTable/NativeBinding",
+  "postern/process/windowsProcessTable/NativeBinding",
   {
     defaultValue: () => {
       try {

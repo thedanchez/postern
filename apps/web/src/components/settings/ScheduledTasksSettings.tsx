@@ -365,7 +365,7 @@ function WebhookFiltersField({
               <div className="grid min-w-0 flex-1 grid-cols-1">
                 <Input
                   aria-label={gt`Filter ${{ number: index + 1 }} value`}
-                  // oxlint-disable-next-line t3code/no-untranslated-copy -- webhook action values, matched literally
+                  // oxlint-disable-next-line postern/no-untranslated-copy -- webhook action values, matched literally
                   placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
                   value={filter.value}
                   onChange={(event) => update(index, { value: event.target.value })}
@@ -1847,7 +1847,7 @@ function ScheduledTaskEditorForm({
     if (schedule.type === "once" && !offersOnce) {
       reportFailure(
         gt`Once is not available here`,
-        gt`This environment runs an older T3 Code. Update it to schedule a one-time task, or pick another schedule.`,
+        gt`This environment runs an older Postern. Update it to schedule a one-time task, or pick another schedule.`,
       );
       return;
     }
@@ -2575,7 +2575,7 @@ function ScheduledTaskEditorForm({
               <Field label={gt`Gate script`} hint={gt`optional`} htmlFor="scheduled-task-gate">
                 <Input
                   id="scheduled-task-gate"
-                  // oxlint-disable-next-line t3code/no-untranslated-copy -- example shell command
+                  // oxlint-disable-next-line postern/no-untranslated-copy -- example shell command
                   placeholder='test -n "$(git status --porcelain)"'
                   value={draft.gateScript}
                   onChange={(event) =>

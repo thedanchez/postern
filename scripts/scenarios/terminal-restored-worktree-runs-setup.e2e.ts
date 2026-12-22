@@ -7,7 +7,7 @@ import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: ThreadId })),
@@ -16,8 +16,8 @@ const decodeThread = Schema.decodeUnknownSync(
 test(
   "Opening a terminal before continuing a restored worktree preserves setup",
   WEB,
-  async ({ t3, app, screen }) => {
-    const project = await t3.project("demo");
+  async ({ postern, app, screen }) => {
+    const project = await postern.project("demo");
     const { cli } = makeState(T3_HOME);
     await runPromise(
       Effect.gen(function* () {
@@ -85,7 +85,7 @@ test(
     );
     await runPromise(run("git", ["worktree", "remove", worktreePath], { cwd: project }));
 
-    await t3.open(thread);
+    await postern.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const exists = (file: string) =>
       runPromise(

@@ -6,7 +6,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 // Replay a v1 mode update, where the agent changes modes without re-advertising its options.
 const replay = `
@@ -61,8 +61,8 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "The mode picker follows an ACP agent that switches to the literal sentinel value",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo", { "replay.mjs": replay });
+  async ({ postern, app, browser, screen }) => {
+    const project = await postern.project("demo", { "replay.mjs": replay });
     const instanceId = ProviderInstanceId.make("devReplay");
     const original = await runPromise(
       Effect.gen(function* () {
@@ -93,13 +93,13 @@ test(
           commandArgs: [NodePath.join(project, "replay.mjs")],
         },
       });
-      const thread = await t3.thread({
+      const thread = await postern.thread({
         project,
         title: "Mode demo",
         messages: ["Show the starting mode."],
         model: "literal-mode-demo",
       });
-      await t3.open(thread);
+      await postern.open(thread);
       const picker = browser.locator("[data-chat-provider-model-picker]").first();
       await picker.tap();
       await screen.getByRole("button", /^Demo mode:/).tap();

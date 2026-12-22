@@ -411,12 +411,12 @@ export function makeWireBenchmarkServicesLayer(input: WireBenchmarkServicesInput
       DirectEndpoints.DirectEndpoints,
       DirectEndpoints.DirectEndpoints.of({
         resolveAvailable: Effect.fn("wireBench.DirectEndpoints.resolveAvailable")(() =>
-          Effect.succeed([{ kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" }]),
+          Effect.succeed([{ kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:4773/" }]),
         ),
         resolve: Effect.fn("wireBench.DirectEndpoints.resolve")(() =>
           Deferred.await(input.lateDirectEndpointsGate).pipe(
             Effect.as([
-              { kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" },
+              { kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:4773/" },
               { kind: "tailnet" as const, httpBaseUrl: "https://bench.ts.net/" },
             ]),
           ),

@@ -136,7 +136,9 @@ const layerAnalytics = AnalyticsService.layer.pipe(
   ),
   Layer.provide(FetchHttpClient.layer),
 );
-const makeLayerTest = (getHostname: Effect.Effect<string | null> = Effect.succeed("env.t3.test")) =>
+const makeLayerTest = (
+  getHostname: Effect.Effect<string | null> = Effect.succeed("env.postern.test"),
+) =>
   GuestShareService.layer.pipe(
     Layer.provideMerge(
       CommandOutputHub.layer.pipe(
@@ -174,7 +176,7 @@ const shareThreadFor = Effect.fn(function* (threadId: ThreadId) {
   });
   const guestShares = yield* GuestShareService.GuestShareService;
   const { url } = yield* guestShares.create({ threadId });
-  assert.isTrue(url.startsWith("https://env.t3.test/guest#"));
+  assert.isTrue(url.startsWith("https://env.postern.test/guest#"));
   const credential = url.slice(url.indexOf("#") + 1);
   return { orchestrator, guestShares, credential };
 });
@@ -295,7 +297,7 @@ it.effect("redeems only a short invite whose signature and share id are both cur
 
 it.effect("closes an open guest stream when T3 Connect stops serving the link's host", () =>
   Effect.gen(function* () {
-    const hostname = yield* Ref.make<string | null>("env.t3.test");
+    const hostname = yield* Ref.make<string | null>("env.postern.test");
     yield* Effect.gen(function* () {
       const { guestShares, credential } = yield* shareThread;
       const { token: session } = yield* guestShares.redeem({ credential, name: "Sam" });
@@ -311,7 +313,7 @@ it.effect("closes an open guest stream when T3 Connect stops serving the link's 
         ["view", "snapshot"],
       );
       assert.isTrue(Exit.isFailure(yield* Effect.exit(guestShares.stream(session))));
-      yield* Ref.set(hostname, "env.t3.test");
+      yield* Ref.set(hostname, "env.postern.test");
       assert.isTrue(Exit.isSuccess(yield* Effect.exit(guestShares.stream(session))));
     }).pipe(Effect.provide(makeLayerTest(Ref.get(hostname))));
   }),
@@ -324,7 +326,7 @@ it.effect("coalesces concurrent connector checks and keeps retried waiters inter
     const probe = Effect.gen(function* () {
       yield* Ref.update(calls, (n) => n + 1);
       const currentGate = yield* Ref.get(gate);
-      return currentGate === null ? "env.t3.test" : yield* Deferred.await(currentGate);
+      return currentGate === null ? "env.postern.test" : yield* Deferred.await(currentGate);
     });
     yield* Effect.gen(function* () {
       const { guestShares, credential } = yield* shareThread;
@@ -342,7 +344,7 @@ it.effect("coalesces concurrent connector checks and keeps retried waiters inter
       );
       yield* Effect.yieldNow;
       assert.equal(yield* Ref.get(calls), 1);
-      yield* Deferred.succeed(firstGate, "env.t3.test");
+      yield* Deferred.succeed(firstGate, "env.postern.test");
       yield* Fiber.join(batch);
       assert.equal(yield* Ref.get(calls), 1);
 

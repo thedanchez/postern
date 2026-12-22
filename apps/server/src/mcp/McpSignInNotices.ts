@@ -25,7 +25,7 @@ export class McpSignInNotices extends Context.Service<
       requested?: boolean,
     ) => Effect.Effect<void>;
   }
->()("t3/mcp/McpSignInNotices") {}
+>()("postern/mcp/McpSignInNotices") {}
 
 const make = Effect.gen(function* () {
   const projections = yield* ProjectionStore.ProjectionStoreV2;
@@ -77,7 +77,7 @@ const make = Effect.gen(function* () {
               type: "system_notice",
               message: requested
                 ? `Sign in to ${server} to finish setting it up.`
-                : `Sign in to ${server} in T3 Code for the agent to use it.`,
+                : `Sign in to ${server} in Postern for the agent to use it.`,
               mcpSignIn: requested ? { server, requested: true } : { server },
             },
           },

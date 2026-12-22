@@ -48,7 +48,7 @@ export class HostResources extends Context.Service<
     /** The latest pressure, sampling once when nobody listens. */
     readonly readPressure: Effect.Effect<HostPressure>;
   }
->()("t3/resourceTelemetry/HostResources") {}
+>()("postern/resourceTelemetry/HostResources") {}
 
 interface HostCpuSample {
   readonly times: {
@@ -74,7 +74,7 @@ export const HostSystemProbes = Context.Reference<{
   readonly freemem: () => number;
   readonly loadavg: () => ReadonlyArray<number>;
   readonly availableParallelism: () => number;
-}>("t3/resourceTelemetry/HostResources/HostSystemProbes", {
+}>("postern/resourceTelemetry/HostResources/HostSystemProbes", {
   defaultValue: () => ({
     statfs: (path) => NodeFSP.statfs(path),
     realpath: (path) => NodeFSP.realpath(path),
@@ -460,7 +460,7 @@ const prefersMountCandidate = (
 /**
  * Local storage mounts from Linux `/proc/self/mountinfo`, deduplicated across bind mounts and
  * btrfs subvolumes. Matches `t3Dirs` before deduplicating so a bind mount such as
- * `~/.t3 -> /work/.t3` maps back to `/work`.
+ * `~/.postern -> /work/.postern` maps back to `/work`.
  */
 export function parseLinuxMounts(
   mountInfo: string,
@@ -875,7 +875,7 @@ const make = Effect.fn("makeHostResources")(function* () {
 
   const resolvedStorageDirs = new Map<string, string>();
 
-  // Resolve symlinked storage dirs (e.g. `~/.t3 -> /work/.t3`) once per discovery TTL before matching mounts.
+  // Resolve symlinked storage dirs (e.g. `~/.postern -> /work/.postern`) once per discovery TTL before matching mounts.
   const resolveStorageDir = (directory: string) =>
     Effect.promise<string | null>(() => {
       if (

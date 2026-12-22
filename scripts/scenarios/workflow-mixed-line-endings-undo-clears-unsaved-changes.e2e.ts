@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const FILE = `${T3_HOME}/workflows/notes.ts`;
 const DEFINITION =
@@ -14,8 +14,8 @@ const DEFINITION =
 test(
   "Undoing the only edit leaves a workflow definition with mixed line endings clean",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
+  async ({ postern, app, browser, screen }) => {
+    await postern.project("demo");
     let previous: boolean | undefined;
     const setWorkflows = (enabled: boolean) =>
       runPromise(
@@ -38,7 +38,7 @@ test(
     );
     try {
       await setWorkflows(true);
-      await t3.open("/workflows?definitions=true&file=notes.ts");
+      await postern.open("/workflows?definitions=true&file=notes.ts");
       const save = screen.getByRole("button", "Save", { exact: true });
       await save.waitFor();
       const editor = browser.locator('[contenteditable="true"]');

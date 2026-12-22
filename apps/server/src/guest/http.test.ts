@@ -96,7 +96,7 @@ const makeLayerGuest = () => {
         inspectConnector: Effect.succeed({
           pid: 1,
           readyConnections: 1,
-          hostname: "env.t3.test",
+          hostname: "env.postern.test",
           origin: null,
           protocol: "http2",
         }),

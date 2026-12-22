@@ -7,7 +7,7 @@ import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: ThreadId })),
@@ -16,8 +16,8 @@ const decodeThread = Schema.decodeUnknownSync(
 test(
   "Continuing a restored worktree retries its failed setup",
   WEB,
-  async ({ t3, app, screen }) => {
-    const project = await t3.project("demo");
+  async ({ postern, app, screen }) => {
+    const project = await postern.project("demo");
     const { cli } = makeState(T3_HOME);
     await runPromise(
       Effect.gen(function* () {
@@ -69,7 +69,7 @@ test(
                   {
                     id: "prepare",
                     name: "Prepare",
-                    command: 'test -f "$T3CODE_PROJECT_ROOT/allow-setup" && touch setup-ready',
+                    command: 'test -f "$POSTERN_PROJECT_ROOT/allow-setup" && touch setup-ready',
                     icon: "play",
                     runOnWorktreeCreate: true,
                     async: false,
@@ -85,7 +85,7 @@ test(
     );
     await runPromise(run("git", ["worktree", "remove", worktreePath], { cwd: project }));
 
-    await t3.open(thread);
+    await postern.open(thread);
     const exists = (file: string) =>
       runPromise(
         Effect.flatMap(FileSystem.FileSystem, (fs) => fs.exists(`${worktreePath}/${file}`)),

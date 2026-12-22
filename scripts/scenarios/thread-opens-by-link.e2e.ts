@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./postern.ts";
 
 test(
   "A seeded thread opens by its link and shows its history",
   WEB,
-  async ({ t3, app, screen }) => {
-    const project = await t3.project("demo");
-    const thread = await t3.thread({
+  async ({ postern, app, screen }) => {
+    const project = await postern.project("demo");
+    const thread = await postern.thread({
       project,
       title: "Earlier work",
       messages: ["first", "second"],
     });
-    await t3.open(thread);
+    await postern.open(thread);
 
     await expect(screen.getByText("second fixture turn complete", { exact: false })).toBeVisible();
     await app.screenshot("thread");

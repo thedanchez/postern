@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const FILE = `${T3_HOME}/workflows/notes.ts`;
 let workflowsEnabled: boolean | undefined;
@@ -27,8 +27,8 @@ export default T3.workflow("notes", { version: 1, payload: Schema.Struct({}) },
 test(
   "Undoing all edits shows the current workflow definition from disk",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
+  async ({ postern, app, browser, screen }) => {
+    await postern.project("demo");
     const write = (comment: string) =>
       runPromise(
         Effect.flatMap(FileSystem.FileSystem, (fs) =>
@@ -48,7 +48,7 @@ test(
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
       }).pipe(Effect.scoped),
     );
-    await t3.open("/workflows?definitions=true&file=notes.ts");
+    await postern.open("/workflows?definitions=true&file=notes.ts");
     await screen.getByRole("button", "Save", { exact: true }).waitFor();
     const focusEditor = () =>
       browser.evaluate(() => {

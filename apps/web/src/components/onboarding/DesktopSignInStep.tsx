@@ -22,7 +22,7 @@ import { WorkspacePageHeader } from "../WorkspacePageHeader";
 
 type SignInMethod = "github" | "google" | "email" | "passkey";
 
-const SKIPPED_STORAGE_KEY = "t3code:desktop-welcome-sign-in-skipped:v1";
+const SKIPPED_STORAGE_KEY = "postern:desktop-welcome-sign-in-skipped:v1";
 
 // A person who backs out is not shown an error.
 const CANCELLED_CODES = new Set([
@@ -175,7 +175,7 @@ function SignInPage({
     strategy: "oauth_github" | "oauth_google",
     isCurrent: () => boolean,
   ) => {
-    // oxlint-disable-next-line t3code/no-rpc-permission-bypass -- Clerk's client, not an environment RPC client
+    // oxlint-disable-next-line postern/no-rpc-permission-bypass -- Clerk's client, not an environment RPC client
     const signIn = clerk.client?.signIn;
     // Without the desktop transport Clerk would send this window away; its modal handles that.
     if (!signIn || clerk.__internal_oauthTransport === null) {
@@ -221,7 +221,7 @@ function SignInPage({
   };
 
   const signInWithPasskey = async (isCurrent: () => boolean) => {
-    // oxlint-disable-next-line t3code/no-rpc-permission-bypass -- Clerk's client, not an environment RPC client
+    // oxlint-disable-next-line postern/no-rpc-permission-bypass -- Clerk's client, not an environment RPC client
     const signIn = clerk.client?.signIn;
     if (!signIn) return;
     const result = await signIn.authenticateWithPasskey({ flow: "discoverable" });
@@ -269,7 +269,7 @@ function SignInPage({
         <div className="flex min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both px-5 pt-3 pb-10 [@media(max-height:30rem)]:pt-1 [@media(max-height:30rem)]:pb-3">
           <div className="m-auto w-full max-w-98">
             <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              <T>Welcome to T3 Code</T>
+              <T>Welcome to Postern</T>
             </h1>
             <p className="mt-2.5 text-sm text-muted-foreground [@media(max-height:30rem)]:mt-1.5">
               <T>Sign in below for the best experience</T>

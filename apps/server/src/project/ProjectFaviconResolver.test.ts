@@ -24,7 +24,7 @@ const layerTest = Layer.empty.pipe(
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "t3code-project-favicon-",
+    prefix: "postern-project-favicon-",
   });
 });
 
@@ -80,7 +80,9 @@ it.layer(layerTest)("ProjectFaviconResolverLive", (it) => {
             (span) => span.status._tag === "Ended" && Exit.hasInterrupts(span.status.exit),
           ).length,
         ).toBe(0);
-        expect(probes.every((span) => span.attributes.get("t3.trace.routine") === true)).toBe(true);
+        expect(probes.every((span) => span.attributes.get("postern.trace.routine") === true)).toBe(
+          true,
+        );
       }),
     );
   });

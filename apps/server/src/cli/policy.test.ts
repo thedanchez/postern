@@ -25,7 +25,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
       );
       const loaded = (organization: string) =>
         ManagedPolicy.loadedPolicy({
-          path: "/etc/t3code/policy.json",
+          path: "/etc/postern/policy.json",
           document: { schemaVersion: 1, organization },
         });
       const installed = yield* loaded("Example Corp");
@@ -34,21 +34,21 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
         Effect.gen(function* () {
           const state = yield* makePersistedServerRuntimeState({
             config: { host: undefined, devUrl: undefined },
-            port: 3773,
+            port: 4773,
             ...(managedPolicy === undefined ? {} : { managedPolicy }),
           });
           yield* fs.writeFileString(statePath, yield* encodeState(state));
           return yield* describeRunningServer(statePath, current);
         });
 
-      assert.include(yield* describeRunningServer(statePath, installed), "No T3 Code server");
+      assert.include(yield* describeRunningServer(statePath, installed), "No Postern server");
       assert.include(yield* running(installed), "loaded this policy.");
       assert.include(
         yield* running(yield* loaded("Other Corp")),
-        "loaded Other Corp's policy from /etc/t3code/policy.json",
+        "loaded Other Corp's policy from /etc/postern/policy.json",
       );
-      assert.include(yield* running(null), "loaded no policy. Restart T3 Code");
-      assert.include(yield* running(installed, null), "Restart T3 Code to apply");
+      assert.include(yield* running(null), "loaded no policy. Restart Postern");
+      assert.include(yield* running(installed, null), "Restart Postern to apply");
       assert.include(yield* running(null, null), "runs without a policy, as installed");
       assert.include(yield* running(undefined), "does not report which policy it loaded");
     }),

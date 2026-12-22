@@ -150,12 +150,16 @@ describe("VcsProcess.run", () => {
   );
 
   it("stops Git discovery at the T3 home and keeps the user's own ceilings", () => {
-    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.t3", "linux")).toEqual({
-      GIT_CEILING_DIRECTORIES: "/home/me/.t3",
+    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.postern", "linux")).toEqual({
+      GIT_CEILING_DIRECTORIES: "/home/me/.postern",
     });
     expect(
-      VcsProcess.ceilingDirectoriesEnv({ GIT_CEILING_DIRECTORIES: "D:\\work" }, "C:\\t3", "win32"),
-    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\t3;D:\\work" });
+      VcsProcess.ceilingDirectoriesEnv(
+        { GIT_CEILING_DIRECTORIES: "D:\\work" },
+        "C:\\postern",
+        "win32",
+      ),
+    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\postern;D:\\work" });
   });
 
   it("appends server Git config after inherited entries and updates every count spelling", () => {
@@ -230,13 +234,13 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/postern/checkpoints/x': cannot update ref 'refs/postern/checkpoints/x': couldn't write '/Volumes/share/.git/refs/postern/checkpoints/x.lock'",
       fsyncMethods: ["fsync", "writeout-only"],
     },
     { stderr: "fatal: Operation not supported", fsyncMethods: ["fsync"] },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock': Input/output error",
+        "fatal: update_ref failed for ref 'refs/postern/checkpoints/x': cannot update ref 'refs/postern/checkpoints/x': couldn't write '/Volumes/share/.git/refs/postern/checkpoints/x.lock': Input/output error",
       fsyncMethods: ["fsync"],
     },
     {
@@ -260,7 +264,7 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/postern/checkpoints/x': cannot update ref 'refs/postern/checkpoints/x': couldn't write '/Volumes/share/.git/refs/postern/checkpoints/x.lock'",
       fsyncMethods: ["batch", "writeout-only"],
     },
   ] as const)(
@@ -527,7 +531,7 @@ describe("VcsProcess.run", () => {
       const secretArgument = "--token=super-secret-token";
       const error = yield* run({
         operation: "test.spawn",
-        command: "definitely-not-a-t3code-executable",
+        command: "definitely-not-a-postern-executable",
         args: [secretArgument],
         cwd: process.cwd(),
       }).pipe(Effect.flip);
@@ -535,7 +539,7 @@ describe("VcsProcess.run", () => {
       expect(error).toBeInstanceOf(VcsProcessSpawnError);
       expect(error).toMatchObject({
         operation: "test.spawn",
-        command: "definitely-not-a-t3code-executable",
+        command: "definitely-not-a-postern-executable",
         argumentCount: 1,
       });
       expect(error).toHaveProperty("cause");

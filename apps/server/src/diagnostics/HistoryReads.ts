@@ -48,9 +48,12 @@ type Observe = (
       ]
 ) => void;
 
-export class HistoryReads extends Context.Reference<Observe | null>("t3/diagnostics/HistoryReads", {
-  defaultValue: () => null,
-}) {}
+export class HistoryReads extends Context.Reference<Observe | null>(
+  "postern/diagnostics/HistoryReads",
+  {
+    defaultValue: () => null,
+  },
+) {}
 
 const age = (ms: number) => {
   const days = ms / 86_400_000;
@@ -95,7 +98,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("T3CODE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("POSTERN_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

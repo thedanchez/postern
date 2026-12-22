@@ -740,7 +740,7 @@ function matchToken(
         // A token that opens with punctuation (".ts") brings its own boundary, as in messages.
         if (wordStarts[index] === 1 || token.ownBoundary) {
           // Whole when the match ends where a word ends: "t3c" is a prefix of
-          // "t3code", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
+          // "postern", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
           const whole =
             end >= textLen ||
             (!marksContinueWord(text, end) &&
@@ -2256,12 +2256,12 @@ export interface SearchMatchHint {
   readonly ranges: ReadonlyArray<SearchRange>;
 }
 
-// Most threads' branches start with the app's own worktree prefix ("t3/", and
-// "t3code/" before it, "t3-<hex>" when a "t3" branch blocks nested refs), so
-// "t3 connect" would match nearly every thread.
-// Only before more text, so typing "t3/" does not empty the list for a keystroke.
+// Most threads' branches start with the app's own worktree prefix ("postern/", and
+// "postern/" before it, "t3-<hex>" when a "postern" branch blocks nested refs), so
+// "postern connect" would match nearly every thread.
+// Only before more text, so typing "postern/" does not empty the list for a keystroke.
 const WORKTREE_BRANCH_PREFIX_PATTERN = new RegExp(
-  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|t3code)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
+  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|postern)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
 );
 
 // The flat prefix anywhere in a query, while its hex is still being typed, so

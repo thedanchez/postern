@@ -157,7 +157,7 @@ const setUserTools = Effect.fn("setUserTools")(function* (
     threadId,
     providerSessionId: `mcp-${threadId}`,
     providerInstanceId: ProviderInstanceId.make("opencode-test"),
-    endpoint: "http://t3.invalid/mcp",
+    endpoint: "http://postern.invalid/mcp",
     authorizationHeader: "Bearer test",
     browserToolsAvailable: false,
     tools: { ...EMPTY_MCP_PROVIDER_SESSION_TOOLS, ...tools },
@@ -3036,13 +3036,13 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
       idleDuringAdmission: true,
     });
 
-    const [t1, syn, t3] = [
+    const [t1, syn, postern] = [
       pTurn("turn:1", 1, "msg-user-1"),
       pTurn("turn:2", 2, null),
       pTurn("turn:3", 3, "msg-user-3"),
     ];
-    assert.equal(openCodeBoundaryAfterProviderTurn([t3, t1, syn], t1.id), "msg-user-3");
-    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, t3], t3.id));
+    assert.equal(openCodeBoundaryAfterProviderTurn([postern, t1, syn], t1.id), "msg-user-3");
+    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, postern], postern.id));
   });
 });
 

@@ -409,7 +409,7 @@ const setup = Effect.gen(function* () {
       providerInstanceId: claude,
       threadId: threadA,
       credentialId: "credential-a",
-      endpoint: "http://127.0.0.1:3773/mcp",
+      endpoint: "http://127.0.0.1:4773/mcp",
       authorizationHeader: "Bearer session-a",
       tools: agentTools(servers, []),
     });
@@ -428,7 +428,7 @@ const call = (
 ) =>
   Effect.promise(() =>
     handler(
-      new Request(`http://t3.local${path}`, {
+      new Request(`http://postern.local${path}`, {
         method: "POST",
         body: init.body ?? rpc("initialize"),
         // A streamed body has no Content-Length, which is what the size cap must not rely on.
@@ -468,7 +468,7 @@ it.live("points every agent at the gateway while Labs is on", () =>
       const routed = tools.servers.find((server) => server.name === "logs");
       assert.deepStrictEqual(routed?.transport, {
         type: "http",
-        url: "http://127.0.0.1:3773/mcp/up/logs",
+        url: "http://127.0.0.1:4773/mcp/up/logs",
         headers: [{ name: "Authorization", value: "Bearer session-a", sensitive: true }],
       });
       // Provider config never sees the upstream's address, token, client secret or headers.
@@ -490,7 +490,7 @@ it.live("points every agent at the gateway while Labs is on", () =>
       providerInstanceId: claude,
       threadId: threadB,
       credentialId: "credential-b",
-      endpoint: "http://127.0.0.1:3773/mcp",
+      endpoint: "http://127.0.0.1:4773/mcp",
       authorizationHeader: "Bearer session-b",
       tools: agentTools(
         [
@@ -514,7 +514,7 @@ it.live("points every agent at the gateway while Labs is on", () =>
       providerInstanceId: claude,
       threadId: threadB,
       credentialId: "credential-b",
-      endpoint: "http://127.0.0.1:3773/mcp",
+      endpoint: "http://127.0.0.1:4773/mcp",
       authorizationHeader: "Bearer session-b",
       tools: agentTools(
         [
@@ -545,7 +545,7 @@ it.live("relays a routed session to its upstream with T3's token added only ther
 
     const initialized = yield* call(handler, "/mcp/up/logs", {
       bearer: "session-a",
-      headers: { cookie: "t3=session", "mcp-protocol-version": "2025-06-18" },
+      headers: { cookie: "postern=session", "mcp-protocol-version": "2025-06-18" },
     });
     assert.strictEqual(initialized.status, 200);
     assert.strictEqual(initialized.headers.get("mcp-session-id"), "upstream-session");
@@ -722,7 +722,7 @@ it.live("never follows an upstream redirect with the token", () =>
       providerInstanceId: claude,
       threadId: threadA,
       credentialId: "credential-a",
-      endpoint: "http://127.0.0.1:3773/mcp",
+      endpoint: "http://127.0.0.1:4773/mcp",
       authorizationHeader: "Bearer session-a",
       tools: agentTools([moved], []),
     });

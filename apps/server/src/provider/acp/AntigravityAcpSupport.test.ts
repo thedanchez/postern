@@ -19,7 +19,7 @@ import {
   antigravityAuthMethodId,
   antigravityPermissionDisposition,
   antigravityProfileMcpPollSchedule,
-  antigravityServesT3Code,
+  antigravityServesPostern,
   antigravitySessionMeta,
   antigravitySessionMode,
   buildAntigravityPrompt,
@@ -64,13 +64,13 @@ function makeModelRuntime(
   };
 }
 
-describe("antigravityServesT3Code", () => {
+describe("antigravityServesPostern", () => {
   // The model manifest accepts the same `v` and `agy_acp_server_` prefixes.
   it.each([
     ["1.5.0", false],
     ["1.5.1", true],
   ] as const)("%s → %s", (version, serves) => {
-    expect(antigravityServesT3Code(version)).toBe(serves);
+    expect(antigravityServesPostern(version)).toBe(serves);
   });
 });
 
@@ -565,7 +565,7 @@ it.layer(NodeServices.layer)("buildAntigravityPrompt", (it) => {
   );
 
   // agy 1.6.0 rejects session/prompt with -32602 "total inline media exceeds 30MB limit" above
-  // 31,457,280 decoded bytes, and T3 Code then shows only "Provider turn failed."
+  // 31,457,280 decoded bytes, and Postern then shows only "Provider turn failed."
   it.effect("never sends agy more than its 30 MiB of inline media in one prompt", () =>
     Effect.gen(function* () {
       const fixture = yield* makeAttachmentFixture();
@@ -658,7 +658,7 @@ describe("readAntigravityProfileMcpNames", () => {
         );
         const logs = yield* fs.makeTempDirectoryScoped({ prefix: "t3-ag-profile-mcp-" });
         const requestLog = path.join(logs, "requests.ndjson");
-        const t3 = { name: "t3-code", command: "t3", args: [], env: [] };
+        const postern = { name: "t3-code", command: "postern", args: [], env: [] };
         const echoes = { name: "echoes", command: "node", args: ["echoes.mjs"], env: [] };
         const other = { name: "other", command: "node", args: ["other.mjs"], env: [] };
         const runtime = yield* makeAntigravityAcpRuntime({
@@ -670,11 +670,11 @@ describe("readAntigravityProfileMcpNames", () => {
             cwd: logs,
             env: { T3_ACP_ANTIGRAVITY: "1", T3_ACP_REQUEST_LOG_PATH: requestLog },
           },
-          mcpServers: [t3, echoes, other],
+          mcpServers: [postern, echoes, other],
           profileMcpNames: ["echoes"],
         });
         yield* runtime.start();
-        yield* runtime.newSession({ mcpServers: [t3, echoes, other] });
+        yield* runtime.newSession({ mcpServers: [postern, echoes, other] });
         const sessionNews = (yield* fs.readFileString(requestLog))
           .trim()
           .split("\n")

@@ -33,7 +33,7 @@ const bitbucketPullRequest = {
   source: {
     branch: { name: "feature/source-control" },
     repository: {
-      full_name: "octocat/t3code",
+      full_name: "octocat/postern",
       workspace: { slug: "octocat" },
     },
   },
@@ -143,9 +143,9 @@ function makeLayer(input: {
       ConfigProvider.layer(
         ConfigProvider.fromEnv({
           env: input.env ?? {
-            T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
-            T3CODE_BITBUCKET_EMAIL: "user@example.com",
-            T3CODE_BITBUCKET_API_TOKEN: "token",
+            POSTERN_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
+            POSTERN_BITBUCKET_EMAIL: "user@example.com",
+            POSTERN_BITBUCKET_API_TOKEN: "token",
           },
         }),
       ),
@@ -182,7 +182,7 @@ it.effect("parses pull request responses from the Bitbucket REST API", () => {
       state: "open",
       updatedAt: Option.some(DateTime.makeUnsafe("2026-01-02T00:00:00.000Z")),
       isCrossRepository: true,
-      headRepositoryNameWithOwner: "octocat/t3code",
+      headRepositoryNameWithOwner: "octocat/postern",
       headRepositoryOwnerLogin: "octocat",
     });
     assert.strictEqual(
@@ -277,11 +277,11 @@ it.effect("adds a fork remote with the protocol of the URL origin fetches from",
           ? bitbucketPullRequest
           : {
               ...repositoryJson,
-              full_name: "octocat/t3code",
+              full_name: "octocat/postern",
               links: {
                 clone: [
-                  { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
-                  { name: "ssh", href: "git@bitbucket.org:octocat/t3code.git" },
+                  { name: "https", href: "https://bitbucket.org/octocat/postern.git" },
+                  { name: "ssh", href: "git@bitbucket.org:octocat/postern.git" },
                 ],
               },
             },
@@ -293,7 +293,7 @@ it.effect("adds a fork remote with the protocol of the URL origin fetches from",
     assert.deepStrictEqual(git.ensureRemote.mock.calls[0]?.[0], {
       cwd: "/repo",
       preferredName: "octocat",
-      url: "https://bitbucket.org/octocat/t3code.git",
+      url: "https://bitbucket.org/octocat/postern.git",
     });
   }).pipe(Effect.provide(layer));
 });
@@ -322,7 +322,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/T3Code.git",
+                remoteUrl: "git@bitbucket.org:PingDotGG/Postern.git",
               },
             }
           : {}),
@@ -462,8 +462,8 @@ it.effect("sends a self-hosted Bitbucket remote nowhere unless an API base url i
       remoteUrl,
     };
     const cloudEnv = {
-      T3CODE_BITBUCKET_EMAIL: "user@example.com",
-      T3CODE_BITBUCKET_API_TOKEN: "t",
+      POSTERN_BITBUCKET_EMAIL: "user@example.com",
+      POSTERN_BITBUCKET_API_TOKEN: "t",
     };
     const response = (request: HttpClientRequest.HttpClientRequest) =>
       Response.json(request.url.endsWith("/branching-model") ? {} : repositoryJson);
@@ -631,7 +631,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
       description: "PR body",
       source: {
         branch: { name: "feature/provider" },
-        repository: { full_name: "owner/t3code" },
+        repository: { full_name: "owner/postern" },
       },
       destination: {
         branch: { name: "main" },
@@ -758,15 +758,15 @@ it.effect("keeps Bitbucket response bodies out of checkout diagnostics", () => {
 it.effect("checks out fork pull requests through an ensured fork remote", () => {
   const { git, layer } = makeLayer({
     response: (request) => {
-      if (request.url.endsWith("/repositories/octocat/t3code")) {
+      if (request.url.endsWith("/repositories/octocat/postern")) {
         return Response.json({
           ...repositoryJson,
-          full_name: "octocat/t3code",
+          full_name: "octocat/postern",
           links: {
-            html: { href: "https://bitbucket.org/octocat/t3code" },
+            html: { href: "https://bitbucket.org/octocat/postern" },
             clone: [
-              { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
-              { name: "ssh", href: "git@bitbucket.org:octocat/t3code.git" },
+              { name: "https", href: "https://bitbucket.org/octocat/postern.git" },
+              { name: "ssh", href: "git@bitbucket.org:octocat/postern.git" },
             ],
           },
         });
@@ -776,7 +776,7 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
         source: {
           branch: { name: "main" },
           repository: {
-            full_name: "octocat/t3code",
+            full_name: "octocat/postern",
             workspace: { slug: "octocat" },
           },
         },
@@ -795,23 +795,23 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
     assert.deepStrictEqual(git.ensureRemote.mock.calls[0]?.[0], {
       cwd: "/repo",
       preferredName: "octocat",
-      url: "git@bitbucket.org:octocat/t3code.git",
+      url: "git@bitbucket.org:octocat/postern.git",
     });
     assert.deepStrictEqual(git.fetchRemoteBranch.mock.calls[0]?.[0], {
       cwd: "/repo",
       remoteName: "octocat",
       remoteBranch: "main",
-      localBranch: "t3code/pr-42/main",
+      localBranch: "postern/pr-42/main",
     });
     assert.deepStrictEqual(git.setBranchUpstream.mock.calls[0]?.[0], {
       cwd: "/repo",
-      branch: "t3code/pr-42/main",
+      branch: "postern/pr-42/main",
       remoteName: "octocat",
       remoteBranch: "main",
     });
     assert.deepStrictEqual(git.switchRef.mock.calls[0]?.[0], {
       cwd: "/repo",
-      refName: "t3code/pr-42/main",
+      refName: "postern/pr-42/main",
     });
   }).pipe(Effect.provide(layer));
 });
@@ -901,7 +901,7 @@ it.effect.each([401, 403] as const)(
   "reports anonymous HTTP %s as authentication required without pausing public reads",
   (status) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { POSTERN_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -951,7 +951,7 @@ it.effect(
   "pauses background reads after an anonymous 429 and keeps the authentication error",
   () => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { POSTERN_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -1003,7 +1003,7 @@ it.effect.each([false, true])(
   "uses the saved token during an anonymous pause (credentialed rate limit: %s)",
   (credentialedRateLimit) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { POSTERN_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.headers.authorization === undefined
           ? new Response(null, { status: 429, headers: { "retry-after": "60" } })

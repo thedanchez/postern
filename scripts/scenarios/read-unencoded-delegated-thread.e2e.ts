@@ -5,7 +5,7 @@ import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { ScenarioError } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./postern.ts";
 
 const readOverMcp = Effect.fn("scenario.readOverMcp")(function* (
   baseUrl: string,
@@ -59,8 +59,8 @@ const readOverMcp = Effect.fn("scenario.readOverMcp")(function* (
   });
 }, Effect.provide(FetchHttpClient.layer));
 
-test("MCP reads a delegated thread copied with raw colons", WEB, async ({ t3, app }) => {
-  const project = await t3.project("delegated-read");
+test("MCP reads a delegated thread copied with raw colons", WEB, async ({ postern, app }) => {
+  const project = await postern.project("delegated-read");
   const raw = "thread:delegated-task:command:mcp:scenario:delegate-task:1";
   const encoded = ThreadId.make(
     `thread:delegated-task:${encodeURIComponent("command:mcp:scenario:delegate-task:1")}`,

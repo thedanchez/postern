@@ -723,7 +723,7 @@ const setMcpSession = (
     threadId,
     providerSessionId: "mcp:opencode2-adapter",
     providerInstanceId: instanceId,
-    endpoint: "http://127.0.0.1:3773/mcp",
+    endpoint: "http://127.0.0.1:4773/mcp",
     authorizationHeader: "Bearer thread-credential",
     browserToolsAvailable: false,
     ...(tools ? { tools } : {}),
@@ -1780,7 +1780,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       assert.equal(ended.status, "failed");
       assert.equal(
         ended.failure?.message,
-        "OpenCode is waiting on a request T3 Code couldn't answer.",
+        "OpenCode is waiting on a request Postern couldn't answer.",
       );
       assert.equal(response._tag, s.outcome);
     }),
@@ -2911,7 +2911,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           "location[directory]": WORK,
           config: {
             type: "remote",
-            url: "http://127.0.0.1:3773/mcp",
+            url: "http://127.0.0.1:4773/mcp",
             headers: { Authorization: "Bearer thread-credential" },
             oauth: false,
           },
@@ -3118,7 +3118,9 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     (external) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3 oc2 #images-" });
+        const attachmentsDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "postern oc2 #images-",
+        });
         const [screenshot, chart, missing, unsupported] = [
           imgAttach("12345678", "screen shot.png"),
           imgAttach("abcdefab", "chart.webp", "image/webp"),
